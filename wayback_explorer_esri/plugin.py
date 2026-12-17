@@ -21,8 +21,8 @@ from .local_changes_service import LocalChangesService
 from .network import WaybackNetworkFix
 from .wmts_loader import WaybackCatalogService
 
-MENU_TITLE = "&Wayback Explorer"
-MESSAGE_TITLE = "Wayback Explorer"
+MENU_TITLE = "&wayback_explorer_esri"
+MESSAGE_TITLE = "wayback_explorer_esri"
 
 
 class WaybackExplorerPlugin:
@@ -65,12 +65,12 @@ class WaybackExplorerPlugin:
         self.iface.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.timeline_dock)
         self.timeline_dock.hide()
 
-        self.toolbar = self.iface.addToolBar("Wayback Explorer")
+        self.toolbar = self.iface.addToolBar("wayback_explorer_esri")
         self.toolbar.setObjectName("WaybackExplorerToolbar")
 
         timeline_action = self.timeline_dock.toggleViewAction()
         timeline_action.setIcon(self._own_icon())
-        timeline_action.setText("Wayback Explorer")
+        timeline_action.setText("wayback_explorer_esri")
         timeline_action.setToolTip("Show or hide the Wayback timeline dock")
 
         self.toolbar.addAction(timeline_action)

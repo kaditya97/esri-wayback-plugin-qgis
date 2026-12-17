@@ -1,4 +1,4 @@
-"""Wayback Explorer - QGIS plugin entry point.
+"""wayback_explorer_esri - QGIS plugin entry point.
 
 QGIS calls :func:`classFactory` with the ``QgisInterface`` instance and expects a
 plugin object exposing ``initGui()`` and ``unload()``.

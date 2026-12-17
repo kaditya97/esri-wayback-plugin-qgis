@@ -7,7 +7,7 @@ interpreter the whole class is skipped.
 Run with the QGIS Python environment::
 
     QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python:. \
-        python3 -m unittest discover -s wayback_explorer/tests
+        python3 -m unittest discover -s wayback_explorer_esri/tests
 """
 
 import os
@@ -41,11 +41,11 @@ class TimelineDockUiTests(unittest.TestCase):
     def setUp(self):
         from qgis.gui import QgsMapCanvas, QgsMessageBar
 
-        from wayback_explorer.catalog import WaybackRelease
-        from wayback_explorer.dock_widget import TimelineDockWidget
-        from wayback_explorer.layers import WaybackLayerManager
-        from wayback_explorer.local_changes_service import LocalChangesService
-        from wayback_explorer.wmts_loader import WaybackCatalogService
+        from wayback_explorer_esri.catalog import WaybackRelease
+        from wayback_explorer_esri.dock_widget import TimelineDockWidget
+        from wayback_explorer_esri.layers import WaybackLayerManager
+        from wayback_explorer_esri.local_changes_service import LocalChangesService
+        from wayback_explorer_esri.wmts_loader import WaybackCatalogService
 
         class FakeIface:
             def __init__(self, canvas, bar):
@@ -124,7 +124,7 @@ class TimelineDockUiTests(unittest.TestCase):
         self.assertEqual(len(self.dock.display_releases), len(self.releases))
 
     def test_local_only_unchecks_when_analysis_has_no_changes(self):
-        from wayback_explorer.local_changes import LocalChangeResult
+        from wayback_explorer_esri.local_changes import LocalChangeResult
 
         self._load()
         self.dock._local_identifiers = {self.releases[1].identifier}
@@ -188,7 +188,7 @@ class TimelineDockUiTests(unittest.TestCase):
     def test_theme_colors_follow_palette(self):
         from qgis.PyQt.QtGui import QColor, QPalette
 
-        from wayback_explorer.dock_widget import (
+        from wayback_explorer_esri.dock_widget import (
             accent_color, is_dark_theme, local_badge_style)
 
         light = QPalette()
@@ -214,7 +214,7 @@ class TimelineDockUiTests(unittest.TestCase):
     def test_view_tile_context_from_canvas(self):
         from qgis.core import QgsCoordinateReferenceSystem, QgsRectangle
 
-        from wayback_explorer.dock_widget import view_tile_context
+        from wayback_explorer_esri.dock_widget import view_tile_context
 
         self.canvas.setDestinationCrs(QgsCoordinateReferenceSystem("EPSG:3857"))
         self.canvas.setExtent(QgsRectangle(-1000000, 6000000, 1000000, 7600000))
@@ -229,7 +229,7 @@ class TimelineDockUiTests(unittest.TestCase):
     def test_remote_titles_are_shown_as_plain_text(self):
         from qgis.PyQt.QtCore import Qt
 
-        from wayback_explorer.catalog import WaybackRelease
+        from wayback_explorer_esri.catalog import WaybackRelease
 
         hostile = WaybackRelease(
             identifier="WB_2020_R01", title="<b>boom</b>", release_date=None,
@@ -252,7 +252,7 @@ class TimelineDockUiTests(unittest.TestCase):
         self.assertEqual(identifiers, [r.identifier for r in self.releases])
 
     def test_status_reports_pixel_comparison(self):
-        from wayback_explorer.local_changes import LocalChangeResult
+        from wayback_explorer_esri.local_changes import LocalChangeResult
 
         self._load()
         result = LocalChangeResult(

@@ -6,7 +6,7 @@ import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from wayback_explorer.local_changes import (  # noqa: E402
+from wayback_explorer_esri.local_changes import (  # noqa: E402
     DEDUPE_SKIP_LEVEL,
     LocalCandidate,
     LocalChangesError,

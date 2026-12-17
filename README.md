@@ -1,4 +1,4 @@
-# Wayback Explorer (QGIS plugin)
+# wayback_explorer_esri (QGIS plugin)
 
 Source code and issue tracker: [github.com/kaditya97/esri-wayback-plugin-qgis](https://github.com/kaditya97/esri-wayback-plugin-qgis).
 
@@ -43,8 +43,8 @@ This plugin is an independent open-source project and is not affiliated with or 
 
 ## Installation
 
-Copy (or symlink) the `wayback_explorer` folder into your QGIS profile plugin directory and
-enable *Wayback Explorer* in *Plugins > Manage and Install Plugins*.
+Copy (or symlink) the `wayback_explorer_esri` folder into your QGIS profile plugin directory and
+enable *wayback_explorer_esri* in *Plugins > Manage and Install Plugins*.
 
 | Platform | Plugin directory |
 | --- | --- |
@@ -54,7 +54,7 @@ enable *Wayback Explorer* in *Plugins > Manage and Install Plugins*.
 
 ## Usage
 
-1. Open the **Wayback Explorer** dock (toolbar or *Web > Wayback Explorer*). The catalog is
+1. Open the **wayback_explorer_esri** dock (toolbar or *Web > wayback_explorer_esri*). The catalog is
    fetched asynchronously on first show.
 2. Scrub the slider (or press the play button) and pick a release in the list.
 3. Press **Add layer** to add the release to the project, or tick **Live scrub layer** to keep one
@@ -121,7 +121,7 @@ imagery is cached to disk. The preprocessor is removed when the plugin is unload
 Run the pure-logic tests (no QGIS/Qt required) with a plain Python interpreter:
 
 ```
-python -m unittest discover -s wayback_explorer/tests -v
+python -m unittest discover -s wayback_explorer_esri/tests -v
 ```
 
 The dock UI tests in the same folder need QGIS. They run offscreen and are skipped
@@ -129,28 +129,28 @@ automatically on a plain interpreter:
 
 ```
 QT_QPA_PLATFORM=offscreen PYTHONPATH=/usr/share/qgis/python:. \
-    python -m unittest discover -s wayback_explorer/tests -v
+    python -m unittest discover -s wayback_explorer_esri/tests -v
 ```
 
 ## Repository layout and packaging
 
-The plugin lives in the `wayback_explorer/` folder. To build the zip that is uploaded to
+The plugin lives in the `wayback_explorer_esri/` folder. To build the zip that is uploaded to
 [plugins.qgis.org](https://plugins.qgis.org), run this from the repository root:
 
 ```
 python package.py
 ```
 
-`package.py` creates `wayback_explorer.zip` with a single top-level `wayback_explorer/`
+`package.py` creates `wayback_explorer_esri.zip` with a single top-level `wayback_explorer_esri/`
 folder and skips `__pycache__` / compiled files, as the plugin repository requires.
 
 ### Release checklist
 
-1. Update `version` and `changelog` in `wayback_explorer/metadata.txt`.
+1. Update `version` and `changelog` in `wayback_explorer_esri/metadata.txt`.
 2. Run the tests (see above) and make sure they pass.
 3. Build the package with `python package.py`.
-4. Upload `wayback_explorer.zip` at [plugins.qgis.org](https://plugins.qgis.org/) (an OSGeo ID is required).
+4. Upload `wayback_explorer_esri.zip` at [plugins.qgis.org](https://plugins.qgis.org/) (an OSGeo ID is required).
 
 ## License
 
-GPL-2.0-or-later, see `wayback_explorer/LICENSE`.
+GPL-2.0-or-later, see `wayback_explorer_esri/LICENSE`.

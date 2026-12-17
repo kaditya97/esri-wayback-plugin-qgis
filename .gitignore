@@ -220,4 +220,4 @@ __marimo__/
 .streamlit/secrets.toml
 
 # Plugin build artifact
-wayback_explorer.zip
+wayback_explorer_esri.zip

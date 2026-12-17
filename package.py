@@ -1,7 +1,7 @@
-"""Build the ``wayback_explorer.zip`` package uploaded to plugins.qgis.org.
+"""Build the ``wayback_explorer_esri.zip`` package uploaded to plugins.qgis.org.
 
 The QGIS plugin repository requires the archive to contain a single top-level
-``wayback_explorer/`` folder with ``metadata.txt``, ``__init__.py`` and
+``wayback_explorer_esri/`` folder with ``metadata.txt``, ``__init__.py`` and
 ``LICENSE``, and rejects ``__pycache__`` / compiled files, so both are handled
 here.
 
@@ -15,8 +15,8 @@ from __future__ import annotations
 import pathlib
 import zipfile
 
-PLUGIN_DIR = "wayback_explorer"
-OUTPUT = "wayback_explorer.zip"
+PLUGIN_DIR = "wayback_explorer_esri"
+OUTPUT = "wayback_explorer_esri.zip"
 SKIPPED_SUFFIXES = {".pyc", ".pyo"}
 REQUIRED_FILES = ("metadata.txt", "__init__.py", "LICENSE")
 

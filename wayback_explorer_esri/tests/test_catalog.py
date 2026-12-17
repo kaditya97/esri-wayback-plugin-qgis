@@ -8,7 +8,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))))
 
-from wayback_explorer.catalog import (  # noqa: E402
+from wayback_explorer_esri.catalog import (  # noqa: E402
     CatalogError,
     build_wmts_uri,
     parse_capabilities,
@@ -88,7 +88,7 @@ class ParseCapabilitiesTests(unittest.TestCase):
             parse_capabilities(bomb)
 
     def test_oversized_document_is_rejected(self):
-        from wayback_explorer import catalog as catalog_module
+        from wayback_explorer_esri import catalog as catalog_module
 
         with mock.patch.object(catalog_module, "MAX_CAPABILITIES_BYTES", 100):
             with self.assertRaises(CatalogError):

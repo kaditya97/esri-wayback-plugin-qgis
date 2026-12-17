@@ -68,7 +68,7 @@ from .local_changes import LocalChangeResult, lat2tile, level_for_view, long2til
 from .local_changes_service import LocalChangesService
 from .wmts_loader import WaybackCatalogService
 
-MESSAGE_TITLE = "Wayback Explorer"
+MESSAGE_TITLE = "wayback_explorer_esri"
 LIVE_DEBOUNCE_MS = 300
 EXTENT_DEBOUNCE_MS = 1500
 PLAY_INTERVAL_MS = 1400
@@ -229,7 +229,7 @@ class TimelineDockWidget(QgsDockWidget):
                  layer_manager: WaybackLayerManager,
                  local_service: LocalChangesService,
                  parent: Optional[QWidget] = None):
-        super().__init__("Wayback Explorer", parent)
+        super().__init__("wayback_explorer_esri", parent)
         self.setObjectName("WaybackExplorerTimelineDock")
         self.iface = iface
         self.catalog = catalog
@@ -305,7 +305,7 @@ class TimelineDockWidget(QgsDockWidget):
         self.header_icon.setFixedSize(26, 26)
         titles = QVBoxLayout()
         titles.setSpacing(0)
-        title = QLabel("Wayback Explorer")
+        title = QLabel("wayback_explorer_esri")
         title_font = QFont(title.font())
         title_font.setBold(True)
         title_font.setPointSizeF(title_font.pointSizeF() + 1)
