@@ -1,0 +1,34 @@
+[general]
+name=Wayback Explorer
+qgisMinimumVersion=3.22
+qgisMaximumVersion=4.99
+supportsQt6=True
+description=Browse the Esri World Imagery Wayback archive with a timeline slider and add any historical release as a streamed WMTS layer.
+about=Wayback Explorer streams historical Esri World Imagery releases straight from the official Esri Wayback WMTS
+    service into QGIS. Scrub a timeline across every published release (2014 to today) and add any of them to the
+    project, or keep a live layer that follows the slider. Imagery is streamed on demand through the QGIS WMTS
+    provider only: the plugin never bulk-downloads tiles and never caches imagery to disk, in line with the Esri
+    Terms of Use. Loaded layers carry the required attribution and an attribution badge is shown on the map canvas.
+    Imagery credit: Esri World Imagery (Wayback). Source: Esri, Vantor, Earthstar Geographics, and the GIS User
+    Community. Wayback: https://livingatlas.arcgis.com/wayback/ Terms of Use:
+    https://www.esri.com/en-us/legal/terms/full-master-agreement This plugin is not affiliated with or endorsed
+    by Esri.
+version=1.0.0
+author=Aditya Kushwaha
+email=kaditya9711@gmail.com
+homepage=https://github.com/kaditya97/esri-wayback-plugin-qgis
+tracker=https://github.com/kaditya97/esri-wayback-plugin-qgis/issues
+repository=https://github.com/kaditya97/esri-wayback-plugin-qgis
+tags=esri,wayback,imagery,satellite,wmts,timeline,history,living-atlas
+category=Web
+icon=img/icon.png
+experimental=False
+deprecated=False
+hasProcessingProvider=no
+server=False
+changelog=
+    1.0.0 - First public release: timeline dock for the Esri World Imagery
+    Wayback archive with release slider and grouped list, playback, streamed
+    WMTS layers, live scrub layer and local-change analysis. Theme-aware
+    light/dark UI, Esri attribution and the redirected-tile fix. Runs on
+    QGIS 3.22+ (Qt 5) and QGIS 4.x (Qt 6).

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Wayback Explorer: history clock on an Esri-blue badge -->
+  <circle cx="32" cy="32" r="30" fill="#0B5C8C"/>
+  <path d="M 28.87 14.27 A 18 18 0 1 0 44.73 19.27"
+        fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+  <polygon points="38.36,12.91 48.62,15.38 40.84,23.16" fill="#FFFFFF"/>
+  <path d="M 32 32 L 32 22 M 32 32 L 40 37"
+        fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linecap="round"/>
+</svg>
