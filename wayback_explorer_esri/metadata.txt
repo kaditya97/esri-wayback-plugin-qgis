@@ -13,7 +13,7 @@ about=wayback_explorer_esri streams historical Esri World Imagery releases strai
     Community. Wayback: https://livingatlas.arcgis.com/wayback/ Terms of Use:
     https://www.esri.com/en-us/legal/terms/full-master-agreement This plugin is not affiliated with or endorsed
     by Esri.
-version=1.0.0
+version=1.0.1
 author=Aditya Kushwaha
 email=kaditya9711@gmail.com
 homepage=https://github.com/kaditya97/esri-wayback-plugin-qgis
@@ -27,6 +27,10 @@ deprecated=False
 hasProcessingProvider=no
 server=False
 changelog=
+    1.0.1 - Security hardening: XML capabilities are parsed with expat (no
+    ElementTree on untrusted data, entity declarations refused), sub-domain
+    rotation uses secrets instead of random, and exception handling no longer
+    swallows errors silently.
     1.0.0 - First public release: timeline dock for the Esri World Imagery
     Wayback archive with release slider and grouped list, playback, streamed
     WMTS layers, live scrub layer and local-change analysis. Theme-aware

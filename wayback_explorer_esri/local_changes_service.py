@@ -20,7 +20,7 @@ local_failed(str)
 
 from __future__ import annotations
 
-import random
+import secrets
 from typing import Callable, Dict, List, Optional, Tuple
 
 from qgis.PyQt.QtCore import QObject, QUrl, pyqtSignal
@@ -151,8 +151,9 @@ class LocalChangesService(QObject):
         for reply in list(self._active_replies):
             try:
                 reply.abort()
-            except Exception:  # pragma: no cover - object may be gone
-                pass
+            except RuntimeError:  # pragma: no cover - object may be gone
+                _log("A pending Wayback request was already released.",
+                     Qgis.MessageLevel.Info)
         self._active_replies.clear()
 
     # --------------------------------------------------------------- internal
@@ -218,7 +219,7 @@ class LocalChangesService(QObject):
         if self._cancelled:
             return
         ctx = self._context
-        subdomain = random.choice(WAYBACK_SUBDOMAINS)
+        subdomain = secrets.choice(WAYBACK_SUBDOMAINS)
         base = WAYBACK_MAPSERVER_TEMPLATE.format(subdomain=subdomain)
         url = (f"{base}/tilemap/{release_number}/{ctx['level']}"
                f"/{ctx['row']}/{ctx['column']}")

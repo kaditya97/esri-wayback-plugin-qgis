@@ -25,8 +25,8 @@ from __future__ import annotations
 
 import json
 import math
-import random
 import re
+import secrets
 from dataclasses import dataclass
 from datetime import date
 from typing import Dict, List, Optional, Sequence, Tuple
@@ -199,7 +199,7 @@ def tile_url_for(
         return ""
     if url.startswith("https://wayback.maptiles.arcgis.com"):
         # Rotate across the service sub-domains, as the reference library does.
-        url = url.replace("wayback", random.choice(WAYBACK_SUBDOMAINS), 1)
+        url = url.replace("wayback", secrets.choice(WAYBACK_SUBDOMAINS), 1)
     return url
 
 

@@ -8,10 +8,10 @@ unit-tested with a plain Python interpreter.  Network access lives in
 from __future__ import annotations
 
 import re
-import xml.etree.ElementTree as ET
+import xml.parsers.expat as expat
 from dataclasses import dataclass
 from datetime import date
-from typing import Iterable, List, Optional
+from typing import Dict, Iterable, List, Optional
 
 #: Official, public Wayback WMTS capabilities endpoint.
 WAYBACK_CAPABILITIES_URL = (
@@ -83,16 +83,77 @@ class WaybackRelease:
         return (d, year or 0, number or 0, self.identifier)
 
 
+# ---------------------------------------------------------------------- xml
+class _XmlElement:
+    """Minimal XML element built by expat: tag, attributes, text and children.
+
+    Parsing with expat directly (instead of a tree helper that expands
+    entities) keeps untrusted Wayback documents safe: parameter entities are
+    disabled and entity declarations are refused.
+    """
+
+    __slots__ = ("tag", "attrib", "text", "children")
+
+    def __init__(self, tag: str, attrib: Dict[str, str]):
+        self.tag = tag
+        self.attrib = attrib
+        self.text = ""
+        self.children: List["_XmlElement"] = []
+
+    def __iter__(self):
+        return iter(self.children)
+
+    def get(self, key: str, default=None):
+        return self.attrib.get(key, default)
+
+
+def _parse_xml(data: bytes) -> _XmlElement:
+    """Parse *data* into an element tree without entity expansion."""
+    # The "}" separator yields ``namespace}local`` names, which _local() strips.
+    parser = expat.ParserCreate(namespace_separator="}")
+    parser.SetParamEntityParsing(expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    parser.buffer_text = True
+    roots: List[_XmlElement] = []
+    stack: List[_XmlElement] = []
+
+    def start_element(tag, attrs):
+        element = _XmlElement(tag, dict(attrs))
+        if stack:
+            stack[-1].children.append(element)
+        else:
+            roots.append(element)
+        stack.append(element)
+
+    def end_element(_tag):
+        stack.pop()
+
+    def character_data(text):
+        if stack:
+            stack[-1].text += text
+
+    def entity_decl(*_args):
+        raise ValueError("entity declarations are not supported")
+
+    parser.StartElementHandler = start_element
+    parser.EndElementHandler = end_element
+    parser.CharacterDataHandler = character_data
+    parser.EntityDeclHandler = entity_decl
+    parser.Parse(data, True)
+    if not roots:
+        raise ValueError("the document has no root element")
+    return roots[0]
+
+
 def _local(tag: str) -> str:
     """Strip an XML namespace from a tag name."""
     return tag.rsplit("}", 1)[-1] if "}" in tag else tag
 
 
-def _children(element: ET.Element, name: str) -> List[ET.Element]:
+def _children(element: _XmlElement, name: str) -> List[_XmlElement]:
     return [child for child in element if _local(child.tag) == name]
 
 
-def _first_text(element: ET.Element, name: str) -> Optional[str]:
+def _first_text(element: _XmlElement, name: str) -> Optional[str]:
     for child in _children(element, name):
         if child.text and child.text.strip():
             return child.text.strip()
@@ -123,7 +184,7 @@ def _parse_release_number(identifier: str) -> Optional[int]:
     return int(match.group(2)) if match else None
 
 
-def parse_layer(layer: ET.Element) -> Optional[WaybackRelease]:
+def parse_layer(layer: _XmlElement) -> Optional[WaybackRelease]:
     """Convert a ``<Layer>`` element into a release, or ``None`` if it is unusable."""
     identifier = _first_text(layer, "Identifier")
     if not identifier:
@@ -176,8 +237,8 @@ def parse_capabilities(xml_data: bytes) -> List[WaybackRelease]:
         raise CatalogError(
             "The capabilities document contains a DTD, which is not supported.")
     try:
-        root = ET.fromstring(xml_data)
-    except ET.ParseError as exc:
+        root = _parse_xml(xml_data)
+    except (expat.ExpatError, ValueError) as exc:
         raise CatalogError(f"Malformed WMTS capabilities XML: {exc}") from exc
 
     if _local(root.tag) != "Capabilities":

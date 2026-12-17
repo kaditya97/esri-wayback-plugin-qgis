@@ -22,9 +22,10 @@ from __future__ import annotations
 from typing import Optional
 
 from qgis.PyQt.QtNetwork import QNetworkRequest
-from qgis.core import QgsNetworkAccessManager
+from qgis.core import Qgis, QgsMessageLog, QgsNetworkAccessManager
 
 WAYBACK_HOST_SUFFIX = "maptiles.arcgis.com"
+LOG_TAG = "wayback_explorer_esri"
 
 
 def _preprocess(request: QNetworkRequest) -> None:
@@ -69,6 +70,8 @@ class WaybackNetworkFix:
         if remover is not None:
             try:
                 remover(self._id)
-            except Exception:  # pragma: no cover - never block unload
-                pass
+            except (RuntimeError, TypeError):  # pragma: no cover - never block unload
+                QgsMessageLog.logMessage(
+                    "The Wayback request preprocessor was already removed.",
+                    LOG_TAG, Qgis.MessageLevel.Info)
         self._id = None
