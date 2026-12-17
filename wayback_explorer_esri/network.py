@@ -25,7 +25,7 @@ from qgis.PyQt.QtNetwork import QNetworkRequest
 from qgis.core import Qgis, QgsMessageLog, QgsNetworkAccessManager
 
 WAYBACK_HOST_SUFFIX = "maptiles.arcgis.com"
-LOG_TAG = "wayback_explorer_esri"
+LOG_TAG = "Wayback Explorer Esri"
 
 
 def _preprocess(request: QNetworkRequest) -> None:

@@ -28,7 +28,7 @@ __all__ = [
     "build_wmts_uri",
 ]
 
-LOG_TAG = "wayback_explorer_esri"
+LOG_TAG = "Wayback Explorer Esri"
 
 
 def _log(message: str, level=Qgis.MessageLevel.Info) -> None:
@@ -52,7 +52,7 @@ def _configure_request(request: QNetworkRequest) -> None:
         QNetworkRequest.Attribute.CacheLoadControlAttribute,
         QNetworkRequest.CacheLoadControl.PreferNetwork,
     )
-    request.setRawHeader(b"User-Agent", b"QGIS wayback_explorer_esri plugin")
+    request.setRawHeader(b"User-Agent", b"QGIS Wayback Explorer Esri plugin")
 
 
 class WaybackCatalogService(QObject):

@@ -47,7 +47,7 @@ from .local_changes import (
     tile_url_for,
 )
 
-LOG_TAG = "wayback_explorer_esri"
+LOG_TAG = "Wayback Explorer Esri"
 
 #: How many tile-image downloads may run at once (strict mode only).
 MAX_CONCURRENT_TILES = 4
@@ -70,7 +70,7 @@ def _configure_request(request: QNetworkRequest) -> None:
         QNetworkRequest.Attribute.CacheLoadControlAttribute,
         QNetworkRequest.CacheLoadControl.PreferNetwork,
     )
-    request.setRawHeader(b"User-Agent", b"QGIS wayback_explorer_esri plugin")
+    request.setRawHeader(b"User-Agent", b"QGIS Wayback Explorer Esri plugin")
 
 
 class LocalChangesService(QObject):

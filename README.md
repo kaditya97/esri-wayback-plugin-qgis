@@ -1,4 +1,4 @@
-# wayback_explorer_esri (QGIS plugin)
+# Wayback Explorer Esri (QGIS plugin)
 
 Source code and issue tracker: [github.com/kaditya97/esri-wayback-plugin-qgis](https://github.com/kaditya97/esri-wayback-plugin-qgis).
 
@@ -44,7 +44,7 @@ This plugin is an independent open-source project and is not affiliated with or 
 ## Installation
 
 Copy (or symlink) the `wayback_explorer_esri` folder into your QGIS profile plugin directory and
-enable *wayback_explorer_esri* in *Plugins > Manage and Install Plugins*.
+enable *Wayback Explorer Esri* in *Plugins > Manage and Install Plugins*.
 
 | Platform | Plugin directory |
 | --- | --- |
@@ -54,7 +54,7 @@ enable *wayback_explorer_esri* in *Plugins > Manage and Install Plugins*.
 
 ## Usage
 
-1. Open the **wayback_explorer_esri** dock (toolbar or *Web > wayback_explorer_esri*). The catalog is
+1. Open the **Wayback Explorer Esri** dock (toolbar or *Web > Wayback Explorer Esri*). The catalog is
    fetched asynchronously on first show.
 2. Scrub the slider (or press the play button) and pick a release in the list.
 3. Press **Add layer** to add the release to the project, or tick **Live scrub layer** to keep one
